@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동해안 2박 3일 칠링 & 힐링 일정표</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-light: #64748b;
+            
+            /* Day Colors */
+            --day1-color: #0284c7;
+            --day1-bg: #f0f9ff;
+            --day2-color: #059669;
+            --day2-bg: #ecfdf5;
+            --day3-color: #d97706;
+            --day3-bg: #fffbeb;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; padding: 12px; }
+        
+        .container { max-width: 480px; margin: 0 auto; }
+        
+        header { text-align: center; padding: 20px 15px; background: linear-gradient(135deg, #1e293b, #334155); color: white; border-radius: 14px; margin-bottom: 16px; }
+        header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+        header p { font-size: 0.8rem; opacity: 0.85; }
+
+        .section-card { background: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; }
+        .section-title { font-size: 1.1rem; color: #0f172a; margin-bottom: 12px; font-weight: bold; border-bottom: 2px solid #f1f5f9; padding-bottom: 6px; }
+        
+        .map-box { width: 100%; background: #ffffff; border-radius: 10px; padding: 10px; border: 1px solid #e2e8f0; margin-bottom: 12px; }
+        .map-title { font-size: 0.85rem; font-weight: bold; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+        svg { width: 100%; height: auto; display: block; }
+
+        .day-header { font-size: 0.95rem; font-weight: bold; padding: 8px 12px; border-radius: 8px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; }
+        .day1-hdr { background: var(--day1-bg); color: var(--day1-color); border-left: 4px solid var(--day1-color); }
+        .day2-hdr { background: var(--day2-bg); color: var(--day2-color); border-left: 4px solid var(--day2-color); }
+        .day3-hdr { background: var(--day3-bg); color: var(--day3-color); border-left: 4px solid var(--day3-color); }
+        
+        .weather-badge { font-size: 0.75rem; font-weight: normal; opacity: 0.9; }
+
+        .timeline { position: relative; padding-left: 14px; margin-left: 6px; border-left: 2px dashed #cbd5e1; }
+        .timeline-item { position: relative; margin-bottom: 14px; padding-left: 12px; }
+        .timeline-item::before { content: ''; position: absolute; left: -19px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #64748b; border: 2px solid white; }
+        
+        .day1-tl .timeline-item::before { background: var(--day1-color); }
+        .day2-tl .timeline-item::before { background: var(--day2-color); }
+        .day3-tl .timeline-item::before { background: var(--day3-color); }
+
+        .time { font-weight: bold; font-size: 0.8rem; margin-bottom: 1px; }
+        .day1-tl .time { color: var(--day1-color); }
+        .day2-tl .time { color: var(--day2-color); }
+        .day3-tl .time { color: var(--day3-color); }
+
+        .content { font-size: 0.88rem; }
+        .content .title { font-weight: bold; color: #0f172a; }
+        .content .desc { color: var(--text-light); font-size: 0.8rem; margin-top: 2px; line-height: 1.35; }
+        .tag { display: inline-block; font-size: 0.7rem; padding: 1px 5px; border-radius: 4px; margin-left: 4px; font-weight: normal; }
+        
+        .day1-tl .tag { background: #e0f2fe; color: #0369a1; }
+        .day2-tl .tag { background: #d1fae5; color: #047857; }
+        .day3-tl .tag { background: #fef3c7; color: #b45309; }
+
+        .talk-box { background: #f1f5f9; border-left: 3px solid #475569; padding: 6px 10px; margin-top: 4px; border-radius: 0 6px 6px 0; font-size: 0.78rem; color: #334155; }
+        .talk-box ul { padding-left: 14px; margin-top: 2px; }
+
+        .grid-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .place-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
+        .place-card .name { font-weight: bold; font-size: 0.85rem; color: #0f172a; margin-bottom: 2px; }
+        .place-card .info { font-size: 0.78rem; color: var(--text-light); line-height: 1.35; }
+
+        /* 사진 갤러리 */
+        .photo-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+        .photo-card { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #ffffff; }
+        .photo-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+        .photo-card .caption { padding: 10px; }
+        .photo-card .title { font-weight: bold; font-size: 0.85rem; color: #0f172a; }
+        .photo-card .desc { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; line-height: 1.35; }
+        .photo-card .pose-tip { margin-top: 6px; padding: 6px 8px; background: #f1f5f9; border-radius: 6px; font-size: 0.75rem; color: #0f172a; }
+
+        footer { text-align: center; color: var(--text-light); font-size: 0.78rem; padding: 12px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌊 동해안 2박 3일 일정표</h1>
+        <p>신대방 ➔ 강릉 ➔ 고성/속초 ➔ 대관령 ➔ 신대방</p>
+    </header>
+
+    <!-- 일자별 경로 지도 섹션 -->
+    <div class="section-card">
+        <h2 class="section-title">🗺️ 일자별 상세 경로 지도</h2>
+        
+        <!-- DAY 1 MAP -->
+        <div class="map-box">
+            <div class="map-title" style="color: var(--day1-color);">
+                <span>1일차: 서울 ➔ 강릉 (야간 심층 토론)</span>
+            </div>
+            <svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="230" fill="#f8fafc" rx="8" />
+                <path d="M 330 0 Q 340 115 320 230 L 400 230 L 400 0 Z" fill="#e0f2fe" />
+                <text x="350" y="120" fill="#0284c7" font-weight="bold" font-size="11">동해</text>
+                
+                <path d="M 40 180 L 120 140 L 250 140 L 260 100 L 290 80 L 270 160 L 240 180 L 250 195 L 295 190" 
+                      fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,4" />
+
+                <circle cx="40" cy="180" r="5" fill="#1e293b" />
+                <text x="10" y="200" font-weight="bold" font-size="10" fill="#0f172a">1.서울 신대방</text>
+
+                <circle cx="120" cy="140" r="4" fill="#0284c7" />
+                <text x="95" y="128" font-size="9" fill="#0369a1">2.가평휴게소</text>
+
+                <circle cx="250" cy="140" r="4" fill="#0284c7" />
+                <text x="200" y="152" font-size="9" fill="#0369a1">3.김우정순두부</text>
+
+                <circle cx="260" cy="100" r="4" fill="#0284c7" />
+                <text x="215" y="98" font-size="9" fill="#0369a1">4.오죽헌</text>
+
+                <circle cx="290" cy="80" r="4" fill="#0284c7" />
+                <text x="295" y="75" font-size="9" fill="#0369a1">5.툇마루/송정솔밭</text>
+
+                <circle cx="270" cy="160" r="4" fill="#0284c7" />
+                <text x="280" y="158" font-size="9" fill="#0369a1">6.경포숙소</text>
+
+                <circle cx="240" cy="180" r="4" fill="#0284c7" />
+                <text x="180" y="185" font-size="9" fill="#0369a1">7.엄지네포장마차</text>
+
+                <circle cx="250" cy="195" r="4" fill="#0284c7" />
+                <text x="190" y="212" font-size="9" fill="#0369a1">8.강릉중앙시장</text>
+
+                <circle cx="295" cy="190" r="4" fill="#0284c7" />
+                <text x="295" y="205" font-size="9" fill="#0369a1">9.숙소(야간 토론🗣️)</text>
+            </svg>
+        </div>
+
+        <!-- DAY 2 MAP -->
+        <div class="map-box">
+            <div class="map-title" style="color: var(--day2-color);">
+                <span>2일차: 강릉 ➔ 고성/속초 (솔직 토크)</span>
+            </div>
+            <svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="230" fill="#f8fafc" rx="8" />
+                <path d="M 310 0 Q 320 115 300 230 L 400 230 L 400 0 Z" fill="#d1fae5" />
+                <text x="340" y="120" fill="#059669" font-weight="bold" font-size="11">동해</text>
+
+                <path d="M 250 200 L 265 170 L 230 30 L 245 70 L 255 105 L 260 125 L 275 132 L 250 140 L 250 200" 
+                      fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,4" />
+
+                <circle cx="250" cy="200" r="4" fill="#059669" />
+                <text x="195" y="205" font-size="9" fill="#047857">1.숙소 출발</text>
+
+                <circle cx="265" cy="170" r="4" fill="#059669" />
+                <text x="195" y="172" font-size="9" fill="#047857">2.아르떼뮤지엄</text>
+
+                <circle cx="230" cy="30" r="4" fill="#059669" />
+                <text x="150" y="32" font-size="9" fill="#047857">3.고성 화진포</text>
+
+                <circle cx="245" cy="70" r="4" fill="#059669" />
+                <text x="155" y="72" font-size="9" fill="#047857">4.88생선구이</text>
+
+                <circle cx="255" cy="105" r="4" fill="#059669" />
+                <text x="165" y="107" font-size="9" fill="#047857">5.고성 아야진</text>
+
+                <circle cx="260" cy="125" r="4" fill="#059669" />
+                <text x="175" y="127" font-size="9" fill="#047857">6.칠성조선소</text>
+
+                <circle cx="275" cy="132" r="4" fill="#059669" />
+                <text x="282" y="135" font-size="9" fill="#047857">7.속초 영금정</text>
+
+                <circle cx="250" cy="140" r="4" fill="#059669" />
+                <text x="165" y="145" font-size="9" fill="#047857">8.속초중앙시장</text>
+
+                <circle cx="250" cy="200" r="4" fill="#059669" />
+                <text x="145" y="218" font-size="9" fill="#047857">9.숙소(솔직 토크💬)</text>
+            </svg>
+        </div>
+
+        <!-- DAY 3 MAP -->
+        <div class="map-box">
+            <div class="map-title" style="color: var(--day3-color);">
+                <span>3일차: 강릉 ➔ 대관령 ➔ 서울 복귀</span>
+            </div>
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="180" fill="#f8fafc" rx="8" />
+                
+                <path d="M 310 130 L 240 100 L 220 110 L 40 110" 
+                      fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4,4" />
+
+                <circle cx="310" cy="130" r="4" fill="#d97706" />
+                <text x="320" y="134" font-size="9" fill="#b45309">1.숙소 체크아웃</text>
+
+                <circle cx="240" cy="100" r="4" fill="#d97706" />
+                <text x="210" y="88" font-size="9" fill="#b45309">2.대관령 양떼목장</text>
+
+                <circle cx="220" cy="110" r="4" fill="#d97706" />
+                <text x="200" y="128" font-size="9" fill="#b45309">3.대관령 황태회관</text>
+
+                <circle cx="40" cy="110" r="5" fill="#1e293b" />
+                <text x="15" y="130" font-weight="bold" font-size="10" fill="#0f172a">4.서울 신대방 복귀</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- 타임라인 일정 섹션 -->
+    <div class="section-card">
+        <h2 class="section-title">📅 상세 타임라인</h2>
+
+        <!-- DAY 1 -->
+        <div class="day-header day1-hdr">
+            <span>1일차 (수): 솔밭 칠링 ➔ 중앙시장 ➔ 밤 토론</span>
+            <span class="weather-badge">☀️ 28°C</span>
+        </div>
+        <div class="timeline day1-tl">
+            <div class="timeline-item">
+                <div class="time">07:00</div>
+                <div class="content"><span class="title">서울 신대방동 출발</span></div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">08:30 - 09:30</div>
+                <div class="content">
+                    <span class="title">가평휴게소(춘천방향)</span> <span class="tag">아침</span>
+                    <div class="desc">가평 잣 소고기국밥 식사</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">12:00 - 13:00</div>
+                <div class="content">
+                    <span class="title">김우정 초당짬뽕순두부</span> <span class="tag">점심</span>
+                    <div class="desc">얼큰한 짬뽕순두부 식사</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">13:10 - 14:10</div>
+                <div class="content">
+                    <span class="title">강릉 오죽헌</span> <span class="tag">📸 포토</span>
+                    <div class="desc">대나무 숲길 산책 및 고택 구경</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">14:20 - 16:00</div>
+                <div class="content">
+                    <span class="title">카페 툇마루 ➔ 송정해변 솔밭</span> <span class="tag">☕ 독서</span>
+                    <div class="desc">커피 테이크아웃 후 솔밭 벤치에서 <b>2시간 독서 & 칠링</b></div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">16:15 - 17:15</div>
+                <div class="content">
+                    <span class="title">경포 호텔이코노미 체크인</span> <span class="tag">휴식</span>
+                    <div class="desc">숙소 입실 및 짐 정리</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">17:30 - 18:40</div>
+                <div class="content">
+                    <span class="title">엄지네포장마차 본점</span> <span class="tag">저녁</span>
+                    <div class="desc">이른 방문으로 웨이팅 없이 꼬막비빔밥 식사</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">18:50 - 20:00</div>
+                <div class="content">
+                    <span class="title">강릉중앙시장</span> <span class="tag">야식 포장</span>
+                    <div class="desc">닭강정, 오징어순대, 어묵고로케 등 야식거리 구매</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">20:20~</div>
+                <div class="content">
+                    <span class="title">숙소 야식 & 1일차 저녁 심층 토론</span> <span class="tag">🗣️ 세션</span>
+                    <div class="talk-box">
+                        <b>🔥 1일차 토론 라인업:</b>
+                        <ul>
+                            <li> 최우진의 롤(LoL) 실력 점검 🎮</li>
+                            <li> 진짜 새로운 취미 찾기 💡</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="day-header day2-hdr">
+            <span>2일차 (목): 고성/속초 ➔ 야간 솔직 토크</span>
+            <span class="weather-badge">🌤️ 27°C</span>
+        </div>
+        <div class="timeline day2-tl">
+            <div class="timeline-item">
+                <div class="time">10:00 - 12:00</div>
+                <div class="content">
+                    <span class="title">아르떼뮤지엄 강릉</span> <span class="tag">📸 힐링</span>
+                    <div class="desc">몰입형 미디어아트 관람</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">12:30 - 14:00</div>
+                <div class="content">
+                    <span class="title">화진포해수욕장 ➔ 속초 식사</span> <span class="tag">점심</span>
+                    <div class="desc">드라이브 후 속초 88생선구이 식사</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">14:30 - 16:30</div>
+                <div class="content">
+                    <span class="title">고성 아야진 해변 무지개 방파제</span> <span class="tag">📸 칠링</span>
+                    <div class="desc">방파제 인생샷 & 바위 데크 힐링</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">16:45 - 18:00</div>
+                <div class="content">
+                    <span class="title">속초 칠성조선소 카페</span> <span class="tag">☕ 카페</span>
+                    <div class="desc">청초호 뷰 및 옛 조선소 공간 칠링</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">18:10 - 18:50</div>
+                <div class="content">
+                    <span class="title">속초 영금정 & 동명해교</span> <span class="tag">📸 야경</span>
+                    <div class="desc">정자와 다리 위에서 파도 소리 감상</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">19:00 - 20:00</div>
+                <div class="content">
+                    <span class="title">속초중앙시장</span> <span class="tag">포장</span>
+                    <div class="desc">닭강정, 막걸리술빵 포장 후 강릉 숙소 복귀</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">20:30~</div>
+                <div class="content">
+                    <span class="title">숙소 복귀 & 저녁 토크</span> <span class="tag">💬 세션</span>
+                    <div class="talk-box">
+                        <b>💬 2일차 토크 </b>
+                        <ul>
+                            <li>다음 여행지는 어디로? ✈️</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="day-header day3-hdr">
+            <span>3일차 (금): 대관령 ➔ 서울 조기 복귀</span>
+            <span class="weather-badge">🌤️ 25°C</span>
+        </div>
+        <div class="timeline day3-tl">
+            <div class="timeline-item">
+                <div class="time">09:00</div>
+                <div class="content"><span class="title">숙소 체크아웃</span></div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">10:00 - 11:30</div>
+                <div class="content">
+                    <span class="title">대관령 양떼목장</span> <span class="tag">📸 산책</span>
+                    <div class="desc">초원과 풍차 배경 산책 및 포토 타임</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">11:40 - 12:40</div>
+                <div class="content">
+                    <span class="title">대관령 황태회관</span> <span class="tag">점심</span>
+                    <div class="desc">시원한 황태해장국으로 여행 마무리</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">13:00 - 17:30</div>
+                <div class="content">
+                    <span class="title">서울 신대방동 복귀</span> <span class="tag">🚗 복귀</span>
+                    <div class="desc">정체 시작 전 출발, 17시~17시반 도착</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌲 야외 칠링 스팟 (대체 플랜 B) -->
+    <div class="section-card">
+        <h2 class="section-title">🌲 칠링 스팟 (대체 플랜 B)</h2>
+        <div class="grid-list">
+            <div class="place-card">
+                <div class="name">1. 강릉 경포호 수변공원</div>
+                <div class="info">가로수길 벤치와 정자가 잘 마련되어 있어 호숫바람 맞으며 책 읽기 좋은 한적한 장소.</div>
+            </div>
+            <div class="place-card">
+                <div class="name">2. 고성 송지호 관망타워 & 둘레길</div>
+                <div class="info">바다와 호수가 만나는 울창한 숲길. 관광객이 적어 조용히 멍때리기 최적.</div>
+            </div>
+            <div class="place-card">
+                <div class="name">3. 속초 청초호 호수공원</div>
+                <div class="info">칠성조선소 인근 호수 산책로. 잔잔한 물결 보며 쉬기 우수.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ☕ 추천 카페 (대체 플랜 B) -->
+    <div class="section-card">
+        <h2 class="section-title">☕ 추천 카페 (대체 플랜 B)</h2>
+        <div class="grid-list">
+            <div class="place-card">
+                <div class="name">1. 고성 에이프레임</div>
+                <div class="info">벽면 통창으로 동해 바다가 펼쳐지는 오션뷰 대형 카페.</div>
+            </div>
+            <div class="place-card">
+                <div class="name">2. 강릉 테라로사 경포호수점</div>
+                <div class="info">벽면 책장과 호수 뷰가 어우러져 한적하고 클래식하게 독서하기 최적.</div>
+            </div>
+            <div class="place-card">
+                <div class="name">3. 속초 바다정원</div>
+                <div class="info">속초-고성 경계 대형 카페. 잔디 테라스석에서 파도 소리 들으며 칠링 가능.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📸 주요 사진스팟 미리보기 & 촬영 팁 -->
+    <!-- <div class="section-card">
+        <h2 class="section-title">📸 주요 사진스팟 미리보기 & 구도 팁</h2>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="강릉 송정 해변 솔밭">
+                <div class="caption">
+                    <div class="title">1. 강릉 송정해변 솔밭 & 벤치</div>
+                    <div class="desc">우거진 소나무 숲 사이로 바다가 은은하게 보이는 울창한 솔밭 길.</div>
+                    <div class="pose-tip">💡 <b>추천 촬영 구도:</b> 솔밭 벤치에 비스듬히 앉아 책을 들고 있는 모습이나, 높게 솟은 소나무를 세로 구도로 크게 잡아 뒷모습 산책 샷.</div>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80" alt="강릉 오죽헌 대나무길">
+                <div class="caption">
+                    <div class="title">2. 강릉 오죽헌 검은 대나무길</div>
+                    <div class="desc">일반 대나무와 달리 줄기가 검은 오죽이 빽빽하게 감싸주는 산책로.</div>
+                    <div class="pose-tip">💡 <b>추천 촬영 구도:</b> 대나무 숲길 한가운데 서서 카메라를 약간 낮춰(로우 앵글) 키가 커 보이게 연출하거나 걷는 자연스러운 전신 샷.</div>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="고성 아야진 해변">
+                <div class="caption">
+                    <div class="title">3. 고성 아야진 무지개 방파제</div>
+                    <div class="desc">알록달록한 파스텔톤 경계석과 바위 데크너머 청량한 동해 바다.</div>
+                    <div class="pose-tip">💡 <b>추천 촬영 구도:</b> 무지개 연석 위나 평평한 바위 데크에 앉아 수평선과 바다를 배경으로 전신 및 측면 샷.</div>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="대관령 양떼목장">
+                <div class="caption">
+                    <div class="title">4. 대관령 양떼목장 산책로 능선</div>
+                    <div class="desc">넓은 구릉지 초원과 산능선을 따라 이어진 목재 울타리.</div>
+                    <div class="pose-tip">💡 <b>추천 촬영 구도:</b> 울타리에 기 기대어 언덕 위 풍차나 초원을 넓게 잡는 와이드 샷. 자연스러운 스냅 느낌 연출 가능.</div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <footer>
+        <p>🚗 Safe & Chill Trip! 즐거운 강원도 여행 되세요.</p>
+    </footer>
+</div>
+
+</body>
+</html>
